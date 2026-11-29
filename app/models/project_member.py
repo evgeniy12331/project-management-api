@@ -2,13 +2,13 @@
 from datetime import datetime
 
 from sqlalchemy import (
-    String,
     DateTime,
     ForeignKey,
     UniqueConstraint,
+    String,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column,relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
 
@@ -20,43 +20,45 @@ class ProjectMember(Base):
         UniqueConstraint(
             "project_id",
             "user_id",
-            name="uq_project_member"
+            name="project_user",
         ),
     )
 
-    id: Mapped[int] = mapped_column(
-        primary_key=True
-    )
+    id: Mapped[int] = mapped_column(primary_key=True)
 
     project_id: Mapped[int] = mapped_column(
         ForeignKey("project.id", ondelete="CASCADE"),
         nullable=False,
-        )
+        index=True,
+    )
 
     user_id: Mapped[int] = mapped_column(
         ForeignKey("user.id", ondelete="CASCADE"),
         nullable=False,
-        index=True
+        index=True,
     )
 
     role: Mapped[str] = mapped_column(
-        String(20),
+        String(50),
         default="member",
-        nullable=False
+        server_default="member",
+        nullable=False,
     )
 
     joined_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
-        nullable=False
+        nullable=False,
     )
 
-    project: Mapped['project'] = relationship(
-        back_populates='members',
-        foreign_keys=[project_id]
+    # Relationships
+
+    project: Mapped["Project"] = relationship(
+        back_populates="members",
+        foreign_keys=[project_id],
     )
 
-    user: Mapped['user'] = relationship(
-        back_populates='project_memberships',
-        foreign_keys=[user_id]
+    user: Mapped["User"] = relationship(
+        back_populates="project_members",
+        foreign_keys=[user_id],
     )
