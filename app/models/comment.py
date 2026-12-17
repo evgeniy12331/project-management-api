@@ -13,18 +13,18 @@ from app.models.base import Base
 
 
 class Comment(Base):
-    __tablename__ = "comment"
+    __tablename__ = "comments"
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
     task_id: Mapped[int] = mapped_column(
-        ForeignKey("task.id", ondelete="CASCADE"),
+        ForeignKey("tasks.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
 
     author_id: Mapped[int] = mapped_column(
-        ForeignKey("user.id", ondelete="RESTRICT"),
+        ForeignKey("users.id", ondelete="SET NULL"),
         nullable=False,
         index=True,
     )

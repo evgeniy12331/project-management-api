@@ -3,12 +3,14 @@ from datetime import datetime, timedelta, timezone
 from jose import jwt,JWTError
 from app.core.config import settings
 
+# генирирует случайную соль и вычисляет хеш
 def hash_password(password: str):
     password_bytes = password.encode('utf-8')
-    sait = bcrypt.gensalt()
-    hashed = bcrypt.hashpw(password_bytes,sait)
+    salt = bcrypt.gensalt()
+    hashed = bcrypt.hashpw(password_bytes,salt)
     return hashed.decode('utf-8')
 
+# кодирует оба значения в байты и сравнивает пароль с сохраненым хешом
 def verify_password(
         plain_password: str,
         hashed_password: str
@@ -17,6 +19,7 @@ def verify_password(
     hashed_bytes =  hashed_password.encode('utf-8')
     return bcrypt.checkpw(password_bytes,hashed_bytes)
 
+# создает ассес токен
 def create_access_token(
         user_id: int,
         role: str
@@ -35,6 +38,7 @@ def create_access_token(
     )
     return token
 
+# создает рефреш токен
 def create_refresh_token(user_id: int):
     payload = {
         'sub': str(user_id),
@@ -48,6 +52,7 @@ def create_refresh_token(user_id: int):
     )
     return token
 
+# проверяет подпись , срок дейсвтия и структуру
 def decode_token(token: str):
     payload = jwt.decode(
         token,
@@ -56,7 +61,9 @@ def decode_token(token: str):
     )
     return payload
 
+# доп проверка  пайлоад  сверка
 def verify_token(payload: dict, expected_type: str):
     if payload.get('type') != expected_type:
         raise JWTError('invalid token')
     return True
+

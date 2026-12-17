@@ -13,7 +13,7 @@ from app.models.base import Base
 
 
 class TaskAssignee(Base):
-    __tablename__ = "task_assignee"
+    __tablename__ = "task_assignees"
 
     __table_args__ = (
         UniqueConstraint(
@@ -26,13 +26,13 @@ class TaskAssignee(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     task_id: Mapped[int] = mapped_column(
-        ForeignKey("task.id", ondelete="CASCADE"),
+        ForeignKey("tasks.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("user.id", ondelete="CASCADE"),
+        ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

@@ -14,7 +14,7 @@ class ChangeHistoryRepository:
     async def get_by_task(self, task_id: int, limit: int = 20, offset: int = 0):
         stmt = (
             select(ChangeHistory).where(ChangeHistory.task_id == task_id)
-            .order_by(ChangeHistory.created_at.desc())
+            .order_by(ChangeHistory.changed_at.desc())
             .limit(limit)
             .offset(offset)
         )
@@ -24,7 +24,7 @@ class ChangeHistoryRepository:
     async def get_by_user(self, user_id: int, limit: int = 20, offset: int = 0):
         stmt = (
             select(ChangeHistory).where(ChangeHistory.changed_by_id == user_id)
-            .order_by(ChangeHistory.created_at.desc())
+            .order_by(ChangeHistory.changed_at.desc())
             .limit(limit)
             .offset(offset)
         )

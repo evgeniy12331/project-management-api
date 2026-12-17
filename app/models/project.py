@@ -1,4 +1,4 @@
-
+from sqlalchemy import DateTime
 from datetime import datetime
 
 from sqlalchemy import (
@@ -14,12 +14,12 @@ from app.models.base import Base
 
 
 class Project(Base):
-    __tablename__ = "project"
+    __tablename__ = "projects"
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
     owner_id: Mapped[int] = mapped_column(
-        ForeignKey("user.id", ondelete="RESTRICT"),
+        ForeignKey("users.id", ondelete="RESTRICT"),
         nullable=False,
         index=True,
     )
@@ -47,6 +47,10 @@ class Project(Base):
         nullable=False,
     )
 
+    deadline: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
     # Relationships
 
     owner: Mapped["User"] = relationship(

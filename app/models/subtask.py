@@ -15,7 +15,7 @@ from app.models.base import Base
 
 
 class Subtask(Base):
-    __tablename__ = "subtask"
+    __tablename__ = "subtasks"
 
     __table_args__ = (
         CheckConstraint(
@@ -27,7 +27,7 @@ class Subtask(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     task_id: Mapped[int] = mapped_column(
-        ForeignKey("task.id", ondelete="CASCADE"),
+        ForeignKey("tasks.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

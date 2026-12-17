@@ -14,26 +14,26 @@ from app.models.base import Base
 
 
 class ProjectMember(Base):
-    __tablename__ = "project_member"
+    __tablename__ = "project_members"
 
     __table_args__ = (
         UniqueConstraint(
             "project_id",
             "user_id",
-            name="project_user",
+            name="uq_project_user",
         ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
     project_id: Mapped[int] = mapped_column(
-        ForeignKey("project.id", ondelete="CASCADE"),
+        ForeignKey("projects.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("user.id", ondelete="CASCADE"),
+        ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

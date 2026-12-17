@@ -12,11 +12,6 @@ class TaskRepository:
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def get_all(self, limit: int = 20, offset: int = 0):
-        stmt = select(Task).order_by(Task.created_at.desc()).limit(limit).offset(offset)
-        result = await self.session.execute(stmt)
-        return list(result.scalars().all())
-
     async def get_by_project(self, project_id: int, limit: int = 20, offset: int = 0):
         stmt = select(Task).where(Task.project_id == project_id).order_by(Task.created_at.desc()).limit(limit).offset(offset)
         result = await self.session.execute(stmt)

@@ -15,7 +15,7 @@ from app.models.base import Base
 
 
 class Task(Base):
-    __tablename__ = "task"
+    __tablename__ = "tasks"
 
     __table_args__ = (
         CheckConstraint(
@@ -31,13 +31,13 @@ class Task(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     project_id: Mapped[int] = mapped_column(
-        ForeignKey("project.id", ondelete="CASCADE"),
+        ForeignKey("projects.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
 
     created_by_id: Mapped[int] = mapped_column(
-        ForeignKey("user.id", ondelete="RESTRICT"),
+        ForeignKey("users.id", ondelete="RESTRICT"),
         nullable=False,
         index=True,
     )
