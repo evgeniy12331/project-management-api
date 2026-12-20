@@ -18,10 +18,10 @@ class TaskService:
         project = await self.project_repo.get_by_id(project_id)
 
         if project is None:
-            raise NotFoundException()
+            raise NotFoundException("Project not found")
 
         if project.owner_id != user_id:
-            raise ForbiddenException()
+            raise ForbiddenException("You do not have access to this project")
 
         return project
 
@@ -29,7 +29,7 @@ class TaskService:
         task = await self.task_repo.get_by_id(task_id)
 
         if task is None:
-            raise NotFoundException()
+            raise NotFoundException("Task not found")
 
         return task
 

@@ -4,8 +4,7 @@ from app.services.task import TaskService
 from app.core.dependencies import get_current_active_user
 from app.schemas.task import TaskCreate,TaskUpdate,TaskResponse
 from sqlalchemy.ext.asyncio import AsyncSession
-router = APIRouter(prefix='/tasks',
-                   tags=['Tasks'])
+router = APIRouter(tags=['Tasks'])
 
 def get_task_service(session: AsyncSession = Depends(get_db)):
     return TaskService(session)
@@ -34,7 +33,7 @@ async def get_project_task(project_id: int, limit: int = Query(default=20,ge=1,l
         offset=offset,
     )
 
-@router.get('/{taskё_id}',response_model=TaskResponse)
+@router.get('/{task_id}',response_model=TaskResponse)
 async def get_task(task_id: int, current_user = Depends(get_current_active_user), services: TaskService = Depends(get_task_service)):
     return await services.get_task(
         task_id=task_id,
